@@ -5,12 +5,13 @@ export class AppController {
   constructor() {}
 
   @Get('health')
-  healty(): { status: 'OK' } {
+  health(): { status: 'OK' } {
+    console.log('Health OK');
     return { status: 'OK' };
   }
 
   @HttpCode(200)
-  @Post('health')
+  @Post('webhook')
   webhook(@Body() body: any, @Headers() headers: any): void {
     console.log('New incoming webhook');
     console.log('Headers:', headers);
